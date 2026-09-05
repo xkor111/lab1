@@ -78,7 +78,35 @@ void zagoranie(void){
 	HAL_Delay(125);
 }
 void Beg_1(void){
-	if()
+	//GPIO_PinState input = HAL_GPIO_ReadPin(GPIOC,KnopkaUser_Pin)
+	if(HAL_GPIO_ReadPin(GPIOC,KnopkaUser_Pin)==1){
+		HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
+		HAL_Delay(100);
+		HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
+		HAL_GPIO_TogglePin(GPIOI,Red_Pin);
+		HAL_Delay(100);
+		HAL_GPIO_TogglePin(GPIOI,Red_Pin);
+		HAL_GPIO_TogglePin(GPIOI,Orange_Pin);
+		HAL_Delay(100);
+		HAL_GPIO_TogglePin(GPIOI,Orange_Pin);
+		HAL_GPIO_TogglePin(GPIOI,Green_Pin);
+		HAL_Delay(100);
+		HAL_GPIO_TogglePin(GPIOI,Green_Pin);
+	}
+		else{
+			HAL_GPIO_TogglePin(GPIOI,Green_Pin);
+			HAL_Delay(100);
+			HAL_GPIO_TogglePin(GPIOI,Green_Pin);
+			HAL_GPIO_TogglePin(GPIOI,Orange_Pin);
+			HAL_Delay(100);
+			HAL_GPIO_TogglePin(GPIOI,Orange_Pin);
+			HAL_GPIO_TogglePin(GPIOI,Red_Pin);
+			HAL_Delay(100);
+			HAL_GPIO_TogglePin(GPIOI,Red_Pin);
+			HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
+			HAL_Delay(100);
+			HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
+		}
 
 }
 /* USER CODE END 0 */
@@ -153,7 +181,7 @@ Error_Handler();
     /* USER CODE BEGIN 3 */
 	  //HAL_GPIO_TogglePin(GPIOI,Orange_Pin|Red_Pin|Green_Pin|Blue_Pin);
 	 // HAL_Delay(250);
-	  zagoranie();
+	  Beg_1();
   }
   /* USER CODE END 3 */
 }
@@ -229,7 +257,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOI, Green_Pin|Orange_Pin|Red_Pin|Blue_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOI, Green_Pin|Orange_Pin|Red_Pin|Blue_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin : KnopkaUser_Pin */
   GPIO_InitStruct.Pin = KnopkaUser_Pin;
