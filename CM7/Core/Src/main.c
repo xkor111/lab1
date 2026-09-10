@@ -36,6 +36,7 @@
 #ifndef HSEM_ID_0
 #define HSEM_ID_0 (0U) /* HW semaphore 0*/
 #endif
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -47,6 +48,7 @@
 
 /* USER CODE BEGIN PV */
 int koef=0;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -58,6 +60,15 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void MakePulse(Pin_PulseTypeDef* str)
+{
+	for(int i = 0 ; i < str->Kol ; i++)
+	{
+	GPIOI->ODR|=1<<str->Pins;
+	HAL_Delay(str->Pulse);
+	}
+}
+
 void zagoranie(void){
 	HAL_Delay(125);
 	HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
@@ -124,6 +135,11 @@ void yarkost(void){
 int main(void)
 {
   /* USER CODE BEGIN 1 */
+	Pin_PulseTypeDef FirstStr;
+	FirstStr.Pins = 12;
+	FirstStr.Pulse = 1000;
+	FirstStr.Pause = 1000;
+	FirstStr.Kol = 5;
 
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
@@ -188,7 +204,9 @@ Error_Handler();
 	  //HAL_GPIO_TogglePin(GPIOI,Orange_Pin|Red_Pin|Green_Pin|Blue_Pin);
 	 // HAL_Delay(250);
 	 //Beg_1();
-	  yarkost();
+	  //yarkost();
+	  MakePulse(&FirstStr);
+
   }
   /* USER CODE END 3 */
 }
