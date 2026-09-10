@@ -58,8 +58,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define KnopkaUser_Pin GPIO_PIN_13
-#define KnopkaUser_GPIO_Port GPIOC
 #define Green_Pin GPIO_PIN_12
 #define Green_GPIO_Port GPIOI
 #define Orange_Pin GPIO_PIN_13

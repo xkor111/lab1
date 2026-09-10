@@ -46,7 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+int koef=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -77,7 +77,7 @@ void zagoranie(void){
 	HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
 	HAL_Delay(125);
 }
-void Beg_1(void){
+/*void Beg_1(void){
 	//GPIO_PinState input = HAL_GPIO_ReadPin(GPIOC,KnopkaUser_Pin)
 	if(HAL_GPIO_ReadPin(GPIOC,KnopkaUser_Pin)==1){
 		HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
@@ -108,6 +108,12 @@ void Beg_1(void){
 			HAL_GPIO_TogglePin(GPIOI,Blue_Pin);
 		}
 
+}*/
+void yarkost(void){
+	HAL_GPIO_TogglePin(GPIOI,Green_Pin);
+	HAL_Delay(koef);
+	HAL_GPIO_TogglePin(GPIOI,Green_Pin);
+	HAL_Delay(10-koef);
 }
 /* USER CODE END 0 */
 
@@ -181,7 +187,8 @@ Error_Handler();
     /* USER CODE BEGIN 3 */
 	  //HAL_GPIO_TogglePin(GPIOI,Orange_Pin|Red_Pin|Green_Pin|Blue_Pin);
 	 // HAL_Delay(250);
-	  Beg_1();
+	 //Beg_1();
+	  yarkost();
   }
   /* USER CODE END 3 */
 }
@@ -259,11 +266,11 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOI, Green_Pin|Orange_Pin|Red_Pin|Blue_Pin, GPIO_PIN_SET);
 
-  /*Configure GPIO pin : KnopkaUser_Pin */
-  GPIO_InitStruct.Pin = KnopkaUser_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  /*Configure GPIO pin : PC13 */
+  GPIO_InitStruct.Pin = GPIO_PIN_13;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(KnopkaUser_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /*Configure GPIO pins : Green_Pin Orange_Pin Red_Pin Blue_Pin */
   GPIO_InitStruct.Pin = Green_Pin|Orange_Pin|Red_Pin|Blue_Pin;
@@ -271,6 +278,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 }
 
