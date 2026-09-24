@@ -64,8 +64,10 @@ void MakePulse(Pin_PulseTypeDef* str)
 {
 	for(int i = 0 ; i < str->Kol ; i++)
 	{
-	GPIOI->ODR|=1<<str->Pins;
+	GPIOI->ODR&=~(1<<str->Pins);
 	HAL_Delay(str->Pulse);
+	GPIOI->ODR^=1<<str->Pins;
+	HAL_Delay(str->Pause);
 	}
 }
 
@@ -191,7 +193,7 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  MakePulse(&FirstStr);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -205,7 +207,7 @@ Error_Handler();
 	 // HAL_Delay(250);
 	 //Beg_1();
 	  //yarkost();
-	  MakePulse(&FirstStr);
+	//  MakePulse(&FirstStr);
 
   }
   /* USER CODE END 3 */
