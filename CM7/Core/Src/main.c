@@ -53,6 +53,7 @@ int buba = 0;
 int flag = 0;
 int bubam=0;
 int32_t error_check = 0;
+//igor krasavchik
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
